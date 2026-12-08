@@ -1,5 +1,8 @@
 # mcpgate
 
+[![CI](https://github.com/rfc1180/mcpgate/actions/workflows/ci.yml/badge.svg)](https://github.com/rfc1180/mcpgate/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Zero-dependency Python stdio **security firewall, read-only policy proxy, and JSONL call auditor** for any [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server.
 
 Wrap any existing stdio MCP server in Cursor, Claude Desktop, or Codex to enforce least-privilege tool access without modifying the upstream server.
@@ -17,6 +20,10 @@ Most MCP configs grant blanket read/write/delete access to every tool a server e
 ## Install
 
 ```bash
+# Try instantly without installing (requires uv)
+uvx --from git+https://github.com/rfc1180/mcpgate.git mcpgate --help
+
+# Or install permanently
 pip install git+https://github.com/rfc1180/mcpgate.git@v0.1.0
 ```
 
@@ -56,6 +63,11 @@ mcpgate --allow "list_*" --allow "read_*" --deny "*secret*" -- python3 my_mcp_se
 | `--show-blocked` | Keep blocked tools visible in `tools/list` (still blocks `tools/call`) |
 | `--audit-log PATH` | Append JSONL audit events for every `tools/call` |
 | `--version` | Show version and exit |
+
+## Related
+
+- [mcplint](https://github.com/rfc1180/mcplint) — MCP config linter & tool token-budget auditor
+- [agentprofile](https://github.com/rfc1180/agentprofile) — switch Claude Desktop, Cursor & Codex MCP profiles in one command
 
 ## License
 
